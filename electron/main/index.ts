@@ -4,6 +4,7 @@ import { join } from "path";
 import api from "../utils/api";
 import edgeApi from "../utils/edge-api";
 import azureApi from "../utils/azure-api";
+import qwenApi from "../utils/qwen-api";
 import logger from "../utils/log";
 import { gptApi } from "../utils/gpt-api";
 
@@ -191,6 +192,18 @@ ipcMain.handle("azureApi", async (event, ssml, key, region) => {
 //  const result = await ipcRenderer.invoke("promptGPT", promptGPT, model, key);
 ipcMain.handle("promptGPT", async (event, promptGPT, model, key) => {
   const res = gptApi(promptGPT, model, key);
+  return res;
+});
+
+// 通义千问 TTS 接口
+ipcMain.handle("qwenApi", async (event, text, config) => {
+  const res = qwenApi.qwenTTSApi(text, config);
+  return res;
+});
+
+// 通义千问语音列表接口
+ipcMain.handle("qwenVoices", async (event) => {
+  const res = qwenApi.qwenVoicesApi();
   return res;
 });
 

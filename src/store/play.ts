@@ -57,8 +57,19 @@ async function getTTSData(
   } else if (api == 2) {
     const result = await ipcRenderer.invoke('edgeApi', SSML)
     return result
-  } else {
+  } else if (api == 3) {
     const result = await ipcRenderer.invoke('azureApi', SSML, key, region)
+    return result
+  } else if (api == 4) {
+    // 通义千问 TTS
+    const qwenConfig = {
+      apiKey: key || '', // 使用通义千问专用的 API Key
+      appKey: '', // 可以从配置中获取
+      model: 'sambert-zhichu-v1', // 默认模型
+      format: 'mp3',
+      sampleRate: 16000
+    }
+    const result = await ipcRenderer.invoke('qwenApi', SSML, qwenConfig)
     return result
   }
 }

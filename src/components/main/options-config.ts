@@ -57,6 +57,10 @@ const apiSelect = [
   {
     value: 3,
     label: 'Azure Speech API'
+  },
+  {
+    value: 4,
+    label: '通义千问 TTS'
   }
 ]
 

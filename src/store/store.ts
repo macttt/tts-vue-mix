@@ -58,7 +58,13 @@ export const useTtsStore = defineStore('ttsStore', {
         retryCount: store.get('retryCount'),
         retryInterval: store.get('retryInterval'),
         openAIKey: store.get('openAIKey'),
-        gptModel: store.get('gptModel')
+        gptModel: store.get('gptModel'),
+        // 通义千问 TTS 配置
+        qwenApiKey: store.get('qwenApiKey', ''),
+        qwenAppKey: store.get('qwenAppKey', ''),
+        qwenModel: store.get('qwenModel', 'sambert-zhichu-v1'),
+        qwenFormat: store.get('qwenFormat', 'mp3'),
+        qwenSampleRate: store.get('qwenSampleRate', 16000)
       },
       isLoading: false,
       currMp3Buffer: Buffer.alloc(0),
@@ -137,6 +143,22 @@ export const useTtsStore = defineStore('ttsStore', {
     },
     setRetryInterval() {
       store.set('retryInterval', parseInt(this.config.retryInterval))
+    },
+    // 通义千问配置保存方法
+    setQwenApiKey() {
+      store.set('qwenApiKey', this.config.qwenApiKey)
+    },
+    setQwenAppKey() {
+      store.set('qwenAppKey', this.config.qwenAppKey)
+    },
+    setQwenModel() {
+      store.set('qwenModel', this.config.qwenModel)
+    },
+    setQwenFormat() {
+      store.set('qwenFormat', this.config.qwenFormat)
+    },
+    setQwenSampleRate() {
+      store.set('qwenSampleRate', parseInt(this.config.qwenSampleRate))
     },
     addFormConfig() {
       this.config.formConfigJson[this.currConfigName] = this.formConfig
